@@ -1,0 +1,7 @@
+body {
+	--at-apply:bg-gray-50;
+}
+
+h1{
+  --at-apply:text-xl lg:text-3xl font-bold tracking-tight;
+}
