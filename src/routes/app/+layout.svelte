@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Header from '../../lib/components/layout/Header.svelte';
-	import Sidebar from '../../lib/components/layout/Sidebar.svelte';
-	import NavigationRail from '../../lib/components/layout/NavigationRail.svelte';
-	import Footer from '../../lib/components/layout/Footer.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Sidebar from '$lib/components/layout/Sidebar.svelte';
+	import NavigationRail from '$lib/components/layout/NavigationRail.svelte';
+	import Footer from '$lib/components/layout/Footer.svelte';
 	import Icon from '@iconify/svelte';
-	import type { MenuItem } from '../../lib/types';
+	import type { MenuItem } from '$lib/types';
 
 	// Ejemplo de estructura de menú
 	const menuItems: MenuItem[] = [
