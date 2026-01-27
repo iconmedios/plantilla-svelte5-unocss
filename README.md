@@ -1,6 +1,12 @@
-# sv
+# Proyecto Admin Web Sveltekit 5
 
-```sh
-# create a new project
-npx sv create my-app
-```
+Ramas 
+
+- main (Produccion)
+- dev (Desarrollo)
+- staging (Pruebas)
+
+Ramas de Versiones
+
+- base (Version limpia implementada unocss iconify app.css)
+
