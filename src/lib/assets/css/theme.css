@@ -1,0 +1,64 @@
+:root{
+ /* Superficies y Fondos */
+  
+  --color-bg-base: #;
+  --color-bg-surface: #;
+  --color-bg-box: #;
+  --color-bg-elevated: #;      
+  --color-bg-overlay: #; 
+  --color-bg-hover: #;
+  --color-bg-active: #;
+  --color-bg-contrast: #;
+  --color-bg-contrast-hover: #; 
+  --color-bg-contrast-active: #;
+
+  /* Tipografía */
+  
+  --color-text: #; 
+  --color-text-subtle: #;    
+  --color-text-muted: #; 
+  --color-text-disabled: #; 
+  --color-text-contrast: #;
+  --color-caption: #;
+
+  /* Enlaces */
+  
+  --color-link: #;
+  --color-link-hover: #;
+  --color-link-active: #;
+  --color-link-contrast-hover: #;
+  --color-link-contrast-active: #;
+
+  /* Bordes y Accesorios */
+  
+  --color-border: #;
+  --color-border-subtle: #;    
+  --color-border-contrast: #;
+  --color-ring: #;   
+  --color-divider: #;          /* separadores */
+  --color-outline: #;         
+
+  /* Componentes de Formulario (Estructura) */
+  
+  --color-input-bg: #;
+  --color-input-text: #;
+  --color-input-border: #;
+  --color-input-focus: #;
+  --color-input-placeholder: #;
+  --color-input-disabled-bg: #;   
+  --color-input-disabled-text: #; 
+  
+  /* Skeleton / Loading */
+
+  --color-skeleton-bg: #;
+  --color-skeleton-shimmer: #;
+  
+  /* Tablas */
+
+  --color-table-bg: #;
+  --color-table-header-bg: #;
+  --color-table-row-hover: #;
+  --color-table-row-selected: #;
+  --color-table-border: #;
+  
+}
