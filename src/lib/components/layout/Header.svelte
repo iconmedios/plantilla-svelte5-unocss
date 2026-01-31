@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Icon from '@iconify/svelte';
+	import { getContext } from 'svelte';
 
 	interface Props {
 		onToggleSidebar: () => void;
@@ -19,14 +20,17 @@
 		actions, 
 		userMenu 
 	}: Props = $props();
+
+	// Obtener gestión de tema del layout raíz
+	const theme = getContext<{ isDark: boolean; toggleTheme: () => void }>('theme');
 </script>
 
-<header class="h-16 bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-30 flex items-center justify-between px-4 lg:px-6">
+<header class="layout-header h-16 sticky top-0 z-30 flex items-center justify-between px-4 lg:px-6">
 	<div class="flex items-center gap-4">
 		<!-- Toggle Mobile Sidebar -->
 		<button 
 			onclick={onToggleSidebar}
-			class="w-10 h-10 flex items-center justify-center rounded-lg lg:hidden"
+			class="layout-header-button w-10 h-10 flex items-center justify-center rounded-lg lg:hidden"
 			aria-label="Toggle menu"
 		>
 			<Icon icon="lucide:menu" class="text-xl" />
@@ -34,7 +38,7 @@
 		
 		<!-- Title -->
 		{#if title}
-			<h1 class="text-sm font-semibold uppercase tracking-wide hidden sm:block">
+			<h1 class="txt-section hidden sm:block">
 				{title}
 			</h1>
 		{/if}
@@ -42,6 +46,18 @@
 
 	<!-- Actions -->
 	<div class="flex items-center gap-2">
+		<!-- Theme Toggle -->
+		<button 
+			onclick={theme?.toggleTheme}
+			class="btn btn-circle"
+			aria-label="Cambiar tema"
+			title={theme?.isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+		>
+			<Icon icon={theme?.isDark ? 'lucide:sun' : 'lucide:moon'} class="text-lg" />
+		</button>
+
+		<div class="divider w-px h-6 mx-1 my-0"></div>
+
 		{#if actions}
 			{@render actions()}
 		{/if}
@@ -50,7 +66,7 @@
 		{#if onToggleSidebarType}
 			<button 
 				onclick={onToggleSidebarType}
-				class="w-10 h-10 items-center justify-center rounded-lg border border-gray-200 dark:border-gray-800 hidden lg:flex"
+				class="btn btn-circle hidden lg:flex"
 				aria-label="Toggle sidebar style"
 				title="Cambiar estilo de barra lateral"
 			>
@@ -59,16 +75,16 @@
 					class="text-lg" 
 				/>
 			</button>
-			<div class="w-px h-6 bg-gray-200 dark:bg-gray-800 hidden lg:block"></div>
+			<div class="divider w-px h-6 mx-1 my-0 hidden lg:block"></div>
 		{/if}
 
 		<!-- User Menu -->
 		{#if userMenu}
 			{@render userMenu()}
 		{:else}
-			<button class="flex items-center gap-2 px-2 py-1 rounded-lg" aria-label="User menu">
+			<button class="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-[var(--layout-nav-item-hover)] transition-colors" aria-label="User menu">
 				<span class="text-sm font-medium hidden sm:block">Usuario</span>
-				<div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
+				<div class="layout-profile-avatar w-8 h-8 rounded-full overflow-hidden">
 					<img src="https://api.dicebear.com/7.x/avataaars/svg?seed=User" alt="user" />
 				</div>
 			</button>

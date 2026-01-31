@@ -1,16 +1,61 @@
-:root{
- 
+@import "./lib/assets/css/iconmedios.css";
+@import "./lib/assets/css/light.css";
+@import "./lib/assets/css/theme.css";
+@import "./lib/assets/css/layout.css";
 
-
-  
-}
 body {
-	--at-apply:bg-gray-50;
+	--at-apply:bg-neutral-100;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   box-sizing: border-box;
-  
 }
 
-h1{
+h1.display-5xl{
   --at-apply:text-xl lg:text-9xl font-bold tracking-tight;
 }
 
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+--at-apply: w-full px-3 py-2 rounded-md text-sm
+outline-none transition
+disabled:cursor-not-allowed;
+background: var(--color-input-bg);
+color: var(--color-input-text);
+border: 1px solid var(--color-input-border);
+}
+
+
+input:hover,
+textarea:hover,
+select:hover {
+border-color: var(--color-border-hover);
+}
+
+
+input:focus,
+textarea:focus,
+select:focus {
+border-color: var(--color-border-focus);
+box-shadow: 0 0 0 1px var(--color-border-focus);
+}
+
+
+input::placeholder,
+textarea::placeholder {
+color: var(--color-input-placeholder);
+}
+
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+background: var(--color-input-disabled-bg);
+color: var(--color-input-disabled-text);
+}

@@ -8,12 +8,12 @@
 	let { children }: Props = $props();
 </script>
 
-<footer class="py-6 px-6 border-t border-gray-200 dark:border-gray-800 text-center">
+<footer class="layout-footer py-6 px-6 text-center">
 	{#if children}
 		{@render children()}
 	{:else}
-		<p class="text-sm opacity-60">
-			© {new Date().getFullYear()} - Dashboard
+		<p class="text-sm">
+			© {new Date().getFullYear()} - Cactus System
 		</p>
 	{/if}
 </footer>

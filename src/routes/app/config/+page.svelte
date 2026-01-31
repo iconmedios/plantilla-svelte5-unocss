@@ -1,0 +1,342 @@
+<script lang="ts">
+	import Icon from '@iconify/svelte';
+	import ContentPage from '$lib/components/layout/ContentPage.svelte';
+
+	// Definimos los slots del layout masonry (spans y posiciones)
+	const layoutSlots = [
+		"col-span-2 row-span-3",                         // Slot 1
+		"row-span-4 col-start-1 row-start-4",            // Slot 2
+		"col-span-2 row-span-2 col-start-3 row-start-1", // Slot 3
+		"row-span-2 col-start-2 row-start-4",            // Slot 4
+		"row-span-2 col-start-2 row-start-6",            // Slot 5
+		"col-start-4 row-start-3",                       // Slot 6
+		"col-start-4 row-start-4",                       // Slot 7
+		"row-span-5 col-start-3 row-start-3",            // Slot 8
+		"col-start-4 row-start-5",                       // Slot 10
+		"row-span-2 col-start-4 row-start-6",            // Slot 11
+	];
+
+	// Estados reactivos para las gamas
+	let primary = $state([
+		{ name: '50', value: 'bg-primary-50' },
+		{ name: '100', value: 'bg-primary-100' },
+		{ name: '200', value: 'bg-primary-200' },
+		{ name: '300', value: 'bg-primary-300' },
+		{ name: '400', value: 'bg-primary-400' },
+		{ name: '500', value: 'bg-primary-500' },
+		{ name: '600', value: 'bg-primary-600' },
+		{ name: '700', value: 'bg-primary-700' },
+		{ name: '800', value: 'bg-primary-800' },
+		{ name: '900', value: 'bg-primary-900' }
+	]);
+
+	let accent = $state([
+		{ name: '50', value: 'bg-accent-50' },
+		{ name: '100', value: 'bg-accent-100' },
+		{ name: '200', value: 'bg-accent-200' },
+		{ name: '300', value: 'bg-accent-300' },
+		{ name: '400', value: 'bg-accent-400' },
+		{ name: '500', value: 'bg-accent-500' },
+		{ name: '600', value: 'bg-accent-600' },
+		{ name: '700', value: 'bg-accent-700' },
+		{ name: '800', value: 'bg-accent-800' },
+		{ name: '900', value: 'bg-accent-900' }
+	]);
+
+	let neutral = $state([
+		{ name: '50', value: 'bg-neutral-50' },
+		{ name: '100', value: 'bg-neutral-100' },
+		{ name: '200', value: 'bg-neutral-200' },
+		{ name: '300', value: 'bg-neutral-300' },
+		{ name: '400', value: 'bg-neutral-400' },
+		{ name: '500', value: 'bg-neutral-500' },
+		{ name: '600', value: 'bg-neutral-600' },
+		{ name: '700', value: 'bg-neutral-700' },
+		{ name: '800', value: 'bg-neutral-800' },
+		{ name: '900', value: 'bg-neutral-900' }
+	]);
+
+	// Función para reordenar aleatoriamente
+	function reorder(type: 'primary' | 'accent' | 'neutral') {
+		const shuffle = (arr: any[]) => [...arr].sort(() => Math.random() - 0.5);
+		
+		if (type === 'primary') primary = shuffle(primary);
+		if (type === 'accent') accent = shuffle(accent);
+		if (type === 'neutral') neutral = shuffle(neutral);
+	}
+</script>
+
+<!-- Snippet para generar el grid masonry -->
+{#snippet MasonryGrid(shades: any[], onReorder: () => void)}
+	<div class="group w-full">
+		<div class="flex items-center justify-between mb-4">
+			<h3 class="text-xl font-bold capitalize text-neutral-800 dark:text-neutral-200 px-2">
+				Gama {shades[0].value.split('-')[1]}
+			</h3>
+			<button 
+				onclick={onReorder}
+				class="btn btn-circle"
+				title="Reordenar colores"
+			>
+				<Icon icon="carbon:audio-console" class="text-xl" />
+			</button>
+		</div>
+
+		<div class="grid grid-cols-4 grid-rows-7 min-h-80 gap-2 overflow-hidden">
+			{#each layoutSlots as slot, i}
+				<div class="{slot} {shades[i].value} flex flex-col items-center justify-center p-4 transition-all duration-500 ease-in-out hover:z-10 hover:scale-[1.02]">
+					<div class="bg-black/10 dark:bg-white/5 px-3 py-1.5  flex flex-col items-center border-white/10 dark:border-black/10">
+						<span class="text-xs font-black text-white dark:text-white">
+							{shades[i].value.split('-').pop()}
+						</span>
+					</div>
+				</div>
+			{/each}
+		</div>
+	</div>
+{/snippet}
+
+<ContentPage 
+	title="Configuración de Sistema" 
+	subtitle="Personaliza la visualización y componentes base de la plataforma."
+>
+	<div class="space-y-8">
+		<!-- Colores -->
+		<div class="panel space-y-12">
+			<div class="section-header">
+				<p class="fs-section">Diseño: Paletas de Colores</p>
+				<p class="fs-label">Visualización dinámica de las gamas cromáticas del sistema.</p>
+			</div>
+			
+			<div class="flex flex-col gap-12">
+				{@render MasonryGrid(primary, () => reorder('primary'))}
+				{@render MasonryGrid(accent, () => reorder('accent'))}
+				{@render MasonryGrid(neutral, () => reorder('neutral'))}
+			</div>
+		</div>
+
+		<!-- Botones -->
+		<div class="panel space-y-12 ">
+			<div class="section-header">
+				<p class="fs-section">Componentes: Acciones (Botones)</p>
+				<p class="fs-label">Guía de estilos para botones, tamaños y variantes de estado.</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-12 ">
+				<!-- Columna 1: Tamaños y Formas -->
+				<div class="space-y-10">
+					<div>
+						<p class="fs-label mb-4">Tamaños (btn-xs a btn-lg)</p>
+						<div class="flex flex-wrap items-end gap-4">
+							<button class="btn btn-xs btn-solid btn-pill">Botón XS</button>
+							<button class="btn btn-sm btn-solid btn-pill">Botón SM</button>
+							<button class="btn btn-md btn-solid btn-pill">Botón MD</button>
+							<button class="btn btn-lg btn-solid btn-pill">Botón LG</button>
+						</div>
+					</div>
+
+					<div>
+						<p class="fs-label mb-4">Formas Especiales</p>
+						<div class="flex flex-wrap items-center gap-6">
+							<div class="flex flex-col items-center gap-2">
+								<button class="btn btn-md btn-solid btn-rounded">Rounded</button>
+								<span class="text-[9px] text-neutral-400 font-bold uppercase">btn-rounded</span>
+							</div>
+							<div class="flex flex-col items-center gap-2">
+								<button class="btn btn-circle btn-solid">
+									<Icon icon="lucide:plus" class="text-xl" />
+								</button>
+								<span class="text-[9px] text-neutral-400 font-bold uppercase">btn-circle</span>
+							</div>
+							<div class="flex flex-col items-center gap-2">
+								<button class="btn btn-circle btn-outline">
+									<Icon icon="lucide:heart" class="text-xl" />
+								</button>
+								<span class="text-[9px] text-neutral-400 font-bold uppercase">Outline Circle</span>
+							</div>
+						</div>
+					</div>
+
+					<div>
+						<p class="fs-label mb-4">Con Iconos</p>
+						<div class="flex flex-wrap gap-4">
+							<button class="btn btn-md btn-solid btn-pill">
+								<Icon icon="lucide:send" />
+								Enviar Mensaje
+							</button>
+							<button class="btn btn-md btn-outline btn-pill">
+								Descargar
+								<Icon icon="lucide:download" />
+							</button>
+							<button class="btn btn-sm btn-soft-primary btn-pill">
+								<Icon icon="lucide:settings" />
+								Ajustes
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Columna 2: Tipos y Colores -->
+				<div class="space-y-10">
+					<div>
+						<p class="fs-label mb-4">Tipos (Solid, Outline, Soft)</p>
+						<div class="flex flex-wrap gap-4">
+							<button class="btn btn-md btn-solid btn-pill">Sólido</button>
+							<button class="btn btn-md btn-outline btn-pill">Contorno</button>
+							<button class="btn btn-md btn-soft-primary btn-pill">Soft Blur</button>
+						</div>
+					</div>
+
+					<div>
+						<p class="fs-label mb-6">Paleta de Estados (Solid & Soft)</p>
+						
+						<div class="space-y-6">
+							{#each ['accent', 'success', 'error', 'warning', 'info'] as color}
+								<div class="flex flex-wrap gap-4 items-center">
+									<span class="w-16 fs-label font-bold text-neutral-400 uppercase">{color}</span>
+									<button class="btn btn-sm btn-solid-{color} btn-pill">Solid</button>
+									<button class="btn btn-sm btn-soft-{color} btn-pill">Soft</button>
+									<button class="btn btn-sm btn-outline-{color} btn-pill">Outline</button>
+								</div>
+							{/each}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Tipografía y Separadores -->
+		<div class="space-y-8">
+			<div class="section-header panel">
+				<p class="fs-section">Sistema: Tipografía y Estructura</p>
+				<p class="fs-label">Definición de jerarquías visuales y elementos de separación.</p>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+				<!-- Columna 1: Títulos -->
+				<div class="panel space-y-12">
+					<div>
+						<p class="fs-label mb-4 px-1">Jerarquía de Títulos (fs-h1 a fs-h5)</p>
+						<div class="space-y-4">
+							<h1 class="fs-h1">Título Principal H1</h1>
+							<div class="divider"></div>
+							<h2 class="fs-h2">Título de Sección H2</h2>
+							<div class="divider"></div>
+							<h3 class="fs-h3">Subtítulo Destacado H3</h3>
+							<div class="divider"></div>
+							<h4 class="fs-h4">Encabezado de Bloque H4</h4>
+							<div class="divider"></div>
+							<h5 class="fs-h5">Etiqueta de Componente H5</h5>
+						</div>
+					</div>
+
+					<div class="panel">
+						<p class="fs-label mb-4 px-1">Estructura de Secciones (section-header)</p>
+						<div class="space-y-8">
+							<div class="section-header">
+								<p class="fs-section">Principal</p>
+								<div class="h-1 bg-primary-500/20 w-8 rounded-full"></div>
+							</div>
+
+							<div class="section-header">
+								<p class="fs-section">Configuración</p>
+								<p class="fs-label">Subtexto descriptivo para la sección.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Columna 2: Separadores -->
+				<div class="space-y-2 panel">
+					<div>
+						<p class="fs-label mb-4 px-1">Líneas Divisorias (divider)</p>
+						<div class="space-y-6">
+							<div>
+								<span class="fs-label font-bold text-neutral-400">Divider Simple</span>
+								<div class="divider"></div>
+							</div>
+							
+							<div>
+								<span class="fs-label font-bold text-neutral-400">Divider con Texto</span>
+								<div class="flex items-center gap-4 my-4">
+									<div class="divider my-0"></div>
+									<span class="fs-label font-black uppercase tracking-widest text-neutral-300 shrink-0">O continuar con</span>
+									<div class="divider my-0"></div>
+								</div>
+							</div>
+
+							<div>
+								<span class="fs-label font-bold text-neutral-400">Divider Glass (Erpro 8)</span>
+								<div class="h-px w-full bg-neutral-200 dark:bg-white/5 border-b border-white/5 dark:border-black/5 my-4"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Formularios e Inputs -->
+		<div class="panel space-y-12">
+			<div class="section-header">
+				<p class="fs-section">Sistema: Formularios e Inputs</p>
+				<p class="fs-label">Estilos base para campos de entrada de datos y áreas de texto.</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+				<div class="space-y-4">
+					<p class="fs-label">Campos de Texto</p>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Texto</span>
+						<input type="text" placeholder="Escribe algo aquí..." />
+					</div>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Email</span>
+						<input type="email" placeholder="correo@ejemplo.com" />
+					</div>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Password</span>
+						<input type="password" value="password123" />
+					</div>
+				</div>
+
+				<div class="space-y-4">
+					<p class="fs-label">Especializados</p>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Número</span>
+						<input type="number" placeholder="123456" />
+					</div>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Teléfono</span>
+						<input type="tel" placeholder="+52 123 456 7890" />
+					</div>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Select</span>
+						<select>
+							<option value="">Selecciona una opción</option>
+							<option value="1">Opción 1</option>
+							<option value="2">Opción 2</option>
+							<option value="3">Opción 3</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="space-y-4">
+					<p class="fs-label">Otros y Estados</p>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Deshabilitado</span>
+						<input type="text" placeholder="No puedes escribir aquí" disabled />
+					</div>
+					<div class="space-y-1">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Textarea</span>
+						<textarea placeholder="Mensaje largo o comentarios..." rows="4"></textarea>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</ContentPage>
+
+<style>
+	:global(.grid > div) {
+		cursor: crosshair;
+	}
+</style>

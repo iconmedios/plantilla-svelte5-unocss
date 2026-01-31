@@ -1,114 +1,95 @@
-/**
- * Layout Theme System
-
- * agents/color-guide.md
- * Sistema de clases CSS para tematizar el layout
- * Define tus variables de color en tu archivo de tema
- * 
- * Ejemplo de variables esperadas:
- * --color-primary, --color-primary-50 ... --color-primary-900
- * --color-accent, --color-accent-50 ... --color-accent-900
- * --color-neutral, --color-neutral-50 ... --color-neutral-900
-
-
- */
-
-/* ============================================
-   VARIABLES DE LAYOUT
-   Asigna aquí las variables de tu sistema de color
-   ============================================ */
-
+/** Layout Theme System */
 :root {
 	/* Fondos */
-	--layout-bg: ;
-	--layout-sidebar-bg: ;
-	--layout-header-bg: ;
-	--layout-footer-bg: ;
-	--layout-rail-bg: ;
-	--layout-drawer-bg: ;
+	--layout-bg: var(--color-bg-base);
+	--layout-sidebar-bg: var(--color-bg-surface);
+	--layout-header-bg: var(--color-bg-surface);
+	--layout-footer-bg: var(--color-bg-surface);
+	--layout-rail-bg: var(--color-bg-surface);
+	--layout-drawer-bg: var(--color-bg-surface);
 	
 	/* Bordes */
-	--layout-border: ;
-	--layout-border-soft: ;
+	--layout-border: var(--color-border);
+	--layout-border-soft: var(--color-border-subtle);
 	
 	/* Navegación */
-	--layout-nav-item: ;
-	--layout-nav-item-hover: ;
-	--layout-nav-item-active: ;
+	--layout-nav-item: transparent;
+	--layout-nav-item-hover: var(--color-bg-hover);
+	--layout-nav-item-active: var(--color-primary-50);
 	
 	/* Texto */
-	--layout-text: ;
-	--layout-text-muted: ;
-	--layout-text-active: ;
+	--layout-text: var(--color-text);
+	--layout-text-muted: var(--color-text-subtle);
+	--layout-text-active: var(--color-primary-700);
 	
 	/* Iconos */
-	--layout-icon: ;
-	--layout-icon-active: ;
+	--layout-icon: var(--color-text-subtle);
+	--layout-icon-active: var(--color-primary-500);
 	
 	/* Indicadores */
-	--layout-indicator: ;
+	--layout-indicator: var(--color-primary-500);
 	
 	/* Scrollbar */
-	--layout-scrollbar-thumb: ;
-	--layout-scrollbar-hover: ;
+	--layout-scrollbar-thumb: var(--color-neutral-300);
+	--layout-scrollbar-hover: var(--color-neutral-400);
 	
 	/* Overlay */
-	--layout-overlay: ;
+	--layout-overlay: var(--color-bg-overlay);
 	
 	/* Divider */
-	--layout-divider: ;
+	--layout-divider: var(--color-divider);
 	
 	/* User Profile */
-	--layout-profile-bg: ;
-	--layout-profile-border: ;
-	--layout-profile-avatar-bg: ;
+	--layout-profile-bg: var(--color-bg-base);
+	--layout-profile-border: var(--color-border);
+	--layout-profile-avatar-bg: var(--color-neutral-200);
 }
 
 /* Dark Mode */
 .dark {
 	/* Fondos */
-	--layout-bg: ;
-	--layout-sidebar-bg: ;
-	--layout-header-bg: ;
-	--layout-footer-bg: ;
-	--layout-rail-bg: ;
-	--layout-drawer-bg: ;
+	--layout-bg: var(--color-neutral-900);
+	--layout-sidebar-bg: var(--color-neutral-800);
+	--layout-header-bg: var(--color-neutral-800);
+	--layout-footer-bg: var(--color-neutral-800);
+	--layout-rail-bg: var(--color-neutral-950);
+	--layout-drawer-bg: var(--color-neutral-800);
 	
 	/* Bordes */
-	--layout-border: ;
-	--layout-border-soft: ;
+	--layout-border: var(--color-neutral-700);
+	--layout-border-soft: var(--color-neutral-800);
 	
 	/* Navegación */
-	--layout-nav-item: ;
-	--layout-nav-item-hover: ;
-	--layout-nav-item-active: ;
+	--layout-nav-item: transparent;
+	--layout-nav-item-hover: var(--color-neutral-700);
+	--layout-nav-item-active: var(--color-primary-900);
 	
 	/* Texto */
-	--layout-text: ;
-	--layout-text-muted: ;
-	--layout-text-active: ;
+	--layout-text: var(--color-neutral-50);
+	--layout-text-muted: var(--color-neutral-400);
+	--layout-text-active: var(--color-primary-400);
 	
 	/* Iconos */
-	--layout-icon: ;
-	--layout-icon-active: ;
+	--layout-icon: var(--color-neutral-400);
+	--layout-icon-active: var(--color-primary-400);
 	
 	/* Indicadores */
-	--layout-indicator: ;
+	--layout-indicator: var(--color-primary-500);
 	
 	/* Scrollbar */
-	--layout-scrollbar-thumb: ;
-	--layout-scrollbar-hover: ;
+	--layout-scrollbar-thumb: var(--color-neutral-700);
+	--layout-scrollbar-hover: var(--color-neutral-600);
 	
 	/* Overlay */
-	--layout-overlay: ;
+	--layout-overlay: rgba(0, 0, 0, 0.7);
 	
 	/* Divider */
-	--layout-divider: ;
+	--layout-divider: var(--color-neutral-700);
 	
 	/* User Profile */
-	--layout-profile-bg: ;
-	--layout-profile-border: ;
-	--layout-profile-avatar-bg: ;
+	--layout-profile-bg: var(--color-neutral-900);
+	--layout-profile-border: var(--color-neutral-700);
+	--layout-profile-avatar-bg: var(--color-neutral-800);
 }
 
 /* ============================================
@@ -139,11 +120,11 @@
 }
 
 .layout-sidebar-logo {
-	/* Personalizable según el logo */
+	display: flex;
 }
 
 .layout-sidebar-nav {
-	/* Container de navegación */
+	flex: 1;
 }
 
 .layout-sidebar-footer {
@@ -529,6 +510,30 @@
 	}
 }
 
-.layout-fade-in {
-	animation: layout-fade-in 0.2s ease-out;
+/* ============================================
+   CONTENT PAGE
+   ============================================ */
+
+.content-page {
+  --at-apply: flex-1 flex flex-col w-full;
+}
+
+.content-page-header {
+  --at-apply: w-full dark:bg-neutral-900;
+}
+
+.content-main {
+  --at-apply: w-full flex-1;
+}
+
+.content-page-title {
+  --at-apply: txt-h1 text-neutral-700 dark:text-neutral-50;
+}
+
+.content-page-subtitle {
+  --at-apply: txt-label;
+}
+
+.content-page-actions {
+  --at-apply: flex items-center gap-2;
 }
