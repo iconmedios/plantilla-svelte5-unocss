@@ -1,127 +1,104 @@
-:root{
- /* Superficies y Fondos */
+:root {
+  /* --- PALETTE (Raw Colors) --- */
+  
+  --color-primary: #267dd9;
+  --color-primary-50: #d2e4f7;
+  --color-primary-100: #afcff1;
+  --color-primary-200: #8dbbeb;
+  --color-primary-300: #6ba6e5;
+  --color-primary-400: #4892df;
+  --color-primary-500: #267dd9;
+  --color-primary-600: #1f65b0;
+  --color-primary-700: #184e87;
+  --color-primary-800: #10365d;
+  --color-primary-900: #091e34;
+
+  --color-accent: #5ab03b;
+  --color-accent-50: #ddf1d6;
+  --color-accent-100: #c2e6b5;
+  --color-accent-200: #a7db94;
+  --color-accent-300: #8cd073;
+  --color-accent-400: #71c552;
+  --color-accent-500: #5ab03b;
+  --color-accent-600: #498e30;
+  --color-accent-700: #386d24;
+  --color-accent-800: #264b19;
+  --color-accent-900: #15290e;
+
+  --color-neutral: #6c7f93;
+  --color-neutral-50: #e0e4e8;
+  --color-neutral-100: #c9d0d7;
+  --color-neutral-200: #b2bcc6;
+  --color-neutral-300: #9ba8b5;
+  --color-neutral-400: #8393a4;
+  --color-neutral-500: #6c7f93;
+  --color-neutral-600: #576777;
+  --color-neutral-700: #434f5b;
+  --color-neutral-800: #2e373f;
+  --color-neutral-850: #232a30;
+  --color-neutral-900: #1a1e23;
+  --color-neutral-950: #0d0f11;
+
+  --color-success: #10b981;
+  --color-success-50: #ecfdf5;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+
+  --color-error: #ef4444;
+  --color-error-50: #f6cfcf;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+
+  --color-warning: #f59e0b;
+  --color-warning-50: #eed29d;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --color-info: #508def;
+  --color-info-50: #b1c9e8;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+
+  /* --- SEMANTIC MAPPING (Light Mode) --- */
   
   --color-bg-base: var(--color-neutral-50);
   --color-bg-surface: #ffffff;
-  --color-bg-surface-100: #ffffff;
-  --color-bg-surface-200: #fafafa;
-  --color-bg-surface-300: #f5f5f5;
-
-  --color-bg-box: #ffffff;
-  --color-bg-box-100: #ffffff;
-  --color-bg-box-200: #fcfcfc;
-
-  --color-bg-elevated: #ffffff;      
-  --color-bg-overlay: rgba(26, 30, 35, 0.4); 
   --color-bg-hover: var(--color-neutral-100);
   --color-bg-active: var(--color-neutral-200);
-  --color-bg-contrast: var(--color-neutral-900);
-  --color-bg-contrast-hover: var(--color-neutral-800); 
-  --color-bg-contrast-active: var(--color-neutral-700);
+  --color-bg-overlay: rgba(26, 30, 35, 0.4); 
 
-  /* Tipografía */
-  
   --color-text: var(--color-neutral-900); 
   --color-text-subtle: var(--color-neutral-600);    
   --color-text-muted: var(--color-neutral-400); 
-  --color-text-disabled: var(--color-neutral-300); 
   --color-text-contrast: #ffffff;
-  --color-caption: var(--color-neutral-500);
 
-  /* Enlaces */
-  
-  --color-link: var(--color-primary-500);
-  --color-link-hover: var(--color-primary-600);
-  --color-link-active: var(--color-primary-700);
-  --color-link-contrast-hover: var(--color-primary-100);
-  --color-link-contrast-active: var(--color-primary-200);
-
-  /* Bordes y Accesorios */
-  
   --color-border: var(--color-neutral-200);
   --color-border-subtle: var(--color-neutral-100);    
-  --color-border-contrast: var(--color-neutral-900);
-  --color-ring: var(--color-primary-300);   
-  --color-divider: var(--color-neutral-100);          /* separadores */
-  --color-outline: var(--color-neutral-300);         
+  --color-divider: var(--color-neutral-100);
 
-  /* Componentes de Formulario (Estructura) */
-  
   --color-input-bg: #ffffff;
   --color-input-text: var(--color-neutral-900);
   --color-input-border: var(--color-neutral-300);
-  --color-input-focus: var(--color-primary-500);
   --color-input-placeholder: var(--color-neutral-400);
-  --color-input-disabled-bg: var(--color-neutral-50);   
-  --color-input-disabled-text: var(--color-neutral-400); 
-  
-  /* Skeleton / Loading */
-
-  --color-skeleton-bg: var(--color-neutral-100);
-  --color-skeleton-shimmer: var(--color-neutral-50);
-  
-  /* Tablas */
-
-  --color-table-bg: #ffffff;
-  --color-table-header-bg: var(--color-neutral-50);
-  --color-table-row-hover: var(--color-neutral-50);
-  --color-table-row-selected: var(--color-primary-50);
-  --color-table-border: var(--color-neutral-200);
-  
 }
 
-/* Dark Mode Support */
 .dark {
-  /* superficies y Fondos */
   --color-bg-base: var(--color-neutral-900);
   --color-bg-surface: var(--color-neutral-800);
-  --color-bg-surface-100: var(--color-neutral-800);
-  --color-bg-surface-200: var(--color-neutral-850);
-  --color-bg-surface-300: var(--color-neutral-900);
-
-  --color-bg-box: var(--color-neutral-800);
-  --color-bg-box-100: var(--color-neutral-800);
-  --color-bg-box-200: var(--color-neutral-700);
-
-  --color-bg-elevated: var(--color-neutral-700);
-  --color-bg-overlay: rgba(0, 0, 0, 0.6);
   --color-bg-hover: var(--color-neutral-700);
   --color-bg-active: var(--color-neutral-600);
-  --color-bg-contrast: var(--color-neutral-50);
-  --color-bg-contrast-hover: var(--color-neutral-100); 
-  --color-bg-contrast-active: var(--color-neutral-200);
+  --color-bg-overlay: rgba(0, 0, 0, 0.6);
 
-  /* Tipografía */
   --color-text: var(--color-neutral-50); 
   --color-text-subtle: var(--color-neutral-400);    
   --color-text-muted: var(--color-neutral-500); 
-  --color-text-disabled: var(--color-neutral-600); 
   --color-text-contrast: var(--color-neutral-900);
-  --color-caption: var(--color-neutral-500);
 
-  /* Bordes y Accesorios */
   --color-border: var(--color-neutral-700);
   --color-border-subtle: var(--color-neutral-800);    
-  --color-border-contrast: var(--color-neutral-50);
-  --color-ring: var(--color-primary-700);   
   --color-divider: var(--color-neutral-700);
-  --color-outline: var(--color-neutral-600);         
 
-  /* Componentes de Formulario */
   --color-input-bg: var(--color-neutral-900);
   --color-input-text: var(--color-neutral-50);
   --color-input-border: var(--color-neutral-700);
-  --color-input-disabled-bg: var(--color-neutral-800);   
-  --color-input-disabled-text: var(--color-neutral-600); 
-  
-  /* Skeleton / Loading */
-  --color-skeleton-bg: var(--color-neutral-800);
-  --color-skeleton-shimmer: var(--color-neutral-700);
-  
-  /* Tablas */
-  --color-table-bg: var(--color-neutral-800);
-  --color-table-header-bg: var(--color-neutral-900);
-  --color-table-row-hover: var(--color-neutral-700);
-  --color-table-row-selected: var(--color-primary-900);
-  --color-table-border: var(--color-neutral-700);
 }

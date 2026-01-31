@@ -60,7 +60,7 @@
 
 {#snippet NavItem(item: MenuItem, level = 0)}
 	{#if item.type === 'divider'}
-		<div class="divider my-2"></div>
+		<div class="hr-divider my-2"></div>
 	{:else if item.type === 'section'}
 		<p class="layout-nav-section px-4 mt-6 mb-2 first:mt-2 text-[10px] uppercase font-bold tracking-widest">
 			{item.label}
@@ -130,7 +130,7 @@
 				<div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
 					<Icon icon="lucide:layout-dashboard" class="text-lg text-inherit" />
 				</div>
-				<span class="txt-h5 text-inherit font-600">Dashboard</span>
+				<span class="fs-h5 text-inherit font-600">Dashboard</span>
 			</div>
 		{/if}
 	</div>

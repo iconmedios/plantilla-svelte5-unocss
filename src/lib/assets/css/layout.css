@@ -1,603 +1,216 @@
-/** Layout Theme System */
+/** 
+ * Layout Core - Structural Logic only
+ * Visual styles should use --color-* variables.
+ */
+
 :root {
-	/* Fondos */
-	--layout-bg: var(--color-bg-base);
 	--layout-sidebar-bg: var(--color-bg-surface);
-	--layout-header-bg: var(--color-bg-surface);
-	--layout-footer-bg: var(--color-bg-surface);
+	--layout-header-bg: rgba(255, 255, 255, 0.8);
 	--layout-rail-bg: var(--color-bg-surface);
 	--layout-drawer-bg: var(--color-bg-surface);
-	
-	/* Bordes */
-	--layout-border: var(--color-border);
-	--layout-border-soft: var(--color-border-subtle);
-	
-	/* Navegación */
-	--layout-nav-item: transparent;
-	--layout-nav-item-hover: var(--color-bg-hover);
-	--layout-nav-item-active: var(--color-primary-50);
-	
-	/* Texto */
 	--layout-text: var(--color-text);
-	--layout-text-muted: var(--color-text-subtle);
-	--layout-text-active: var(--color-primary-700);
-	
-	/* Iconos */
-	--layout-icon: var(--color-text-subtle);
-	--layout-icon-active: var(--color-primary-500);
-	
-	/* Indicadores */
-	--layout-indicator: var(--color-primary-500);
-	
-	/* Scrollbar */
-	--layout-scrollbar-thumb: var(--color-neutral-300);
-	--layout-scrollbar-hover: var(--color-neutral-400);
-	
-	/* Overlay */
-	--layout-overlay: var(--color-bg-overlay);
-	
-	/* Divider */
-	--layout-divider: var(--color-divider);
-	
-	/* User Profile */
-	--layout-profile-bg: var(--color-bg-base);
-	--layout-profile-border: var(--color-border);
-	--layout-profile-avatar-bg: var(--color-neutral-200);
+	--layout-border: var(--color-border);
 }
 
-/* Dark Mode */
 .dark {
-	/* Fondos */
-	--layout-bg: var(--color-neutral-900);
-	--layout-sidebar-bg: var(--color-neutral-800);
-	--layout-header-bg: var(--color-neutral-800);
-	--layout-footer-bg: var(--color-neutral-800);
-	--layout-rail-bg: var(--color-neutral-950);
-	--layout-drawer-bg: var(--color-neutral-800);
-	
-	/* Bordes */
-	--layout-border: var(--color-neutral-700);
-	--layout-border-soft: var(--color-neutral-800);
-	
-	/* Navegación */
-	--layout-nav-item: transparent;
-	--layout-nav-item-hover: var(--color-neutral-700);
-	--layout-nav-item-active: var(--color-primary-900);
-	
-	/* Texto */
-	--layout-text: var(--color-neutral-50);
-	--layout-text-muted: var(--color-neutral-400);
-	--layout-text-active: var(--color-primary-400);
-	
-	/* Iconos */
-	--layout-icon: var(--color-neutral-400);
-	--layout-icon-active: var(--color-primary-400);
-	
-	/* Indicadores */
-	--layout-indicator: var(--color-primary-500);
-	
-	/* Scrollbar */
-	--layout-scrollbar-thumb: var(--color-neutral-700);
-	--layout-scrollbar-hover: var(--color-neutral-600);
-	
-	/* Overlay */
-	--layout-overlay: rgba(0, 0, 0, 0.7);
-	
-	/* Divider */
-	--layout-divider: var(--color-neutral-700);
-	
-	/* User Profile */
-	--layout-profile-bg: var(--color-neutral-900);
-	--layout-profile-border: var(--color-neutral-700);
-	--layout-profile-avatar-bg: var(--color-neutral-800);
+	--layout-header-bg: rgba(26, 30, 35, 0.8);
 }
 
-/* ============================================
-   CLASES DE LAYOUT
-   ============================================ */
-
-/* Container Principal */
 .layout-container {
+	display: flex;
 	min-height: 100vh;
-	display: flex;
-	background-color: var(--layout-bg);
-	transition: background-color 200ms ease-in-out;
+	width: 100%;
 }
-
-/* ============================================
-   SIDEBAR
-   ============================================ */
-
-.layout-sidebar {
-	background-color: var(--layout-sidebar-bg);
-	color: var(--layout-text);
-	border-right: 1px solid var(--layout-border);
-	transition: background-color 200ms, border-color 200ms, color 200ms;
-}
-
-.layout-sidebar-header {
-	border-bottom: 1px solid var(--layout-border-soft);
-	transition: border-color 200ms;
-}
-
-.layout-sidebar-logo {
-	display: flex;
-}
-
-.layout-sidebar-nav {
-	flex: 1;
-}
-
-.layout-sidebar-footer {
-	background-color: var(--layout-sidebar-bg);
-	transition: border-color 200ms, background-color 200ms;
-}
-
-/* ============================================
-   NAVIGATION ITEMS
-   ============================================ */
-
-.layout-nav-item {
-	background-color: var(--layout-nav-item);
-	color: var(--layout-text-muted);
-	font-weight: 500;
-	transition: background-color 200ms, color 200ms;
-}
-
-.layout-nav-item:hover {
-	background-color: var(--layout-nav-item-hover);
-	color: var(--layout-text);
-}
-
-.layout-nav-item-active {
-	background-color: var(--layout-nav-item-active);
-	color: var(--layout-text-active);
-	font-weight: 600;
-}
-
-.layout-nav-icon {
-	color: var(--layout-icon);
-	transition: color 200ms;
-}
-
-.layout-nav-item:hover .layout-nav-icon {
-	color: var(--layout-icon);
-}
-
-.layout-nav-item-active .layout-nav-icon {
-	color: var(--layout-icon-active);
-}
-
-.layout-nav-text {
-	color: inherit;
-}
-
-/* Section Titles */
-.layout-nav-section {
-	color: var(--layout-text);
-	opacity: 0.5;
-	font-weight: 700;
-	letter-spacing: 0.05em;
-}
-
-/* Dividers */
-.layout-nav-divider {
-	background-color: var(--layout-divider);
-	transition: background-color 200ms;
-}
-
-/* ============================================
-   NAVIGATION RAIL
-   ============================================ */
-
-.layout-rail {
-	background-color: var(--layout-rail-bg);
-	color: var(--layout-text);
-	border-right: 1px solid var(--layout-border);
-	transition: background-color 200ms, border-color 200ms, color 200ms;
-}
-
-.layout-rail-header {
-	border-bottom: 1px solid var(--layout-border-soft);
-	transition: border-color 200ms;
-}
-
-.layout-rail-item {
-	background-color: var(--layout-nav-item);
-	color: var(--layout-text-muted);
-	transition: background-color 200ms, color 200ms, transform 200ms;
-}
-
-.layout-rail-item:hover {
-	background-color: var(--layout-nav-item-hover);
-	color: var(--layout-text);
-}
-
-.layout-rail-item-active {
-	background-color: var(--layout-nav-item-active);
-	color: var(--layout-text-active);
-	transform: scale(1.1);
-}
-
-.layout-rail-indicator {
-	background-color: var(--layout-indicator);
-	transition: background-color 200ms;
-}
-
-.layout-rail-divider {
-	background-color: var(--layout-divider);
-	transition: background-color 200ms;
-}
-
-.layout-rail-footer {
-	border-top: 1px solid var(--layout-border-soft);
-	transition: border-color 200ms;
-}
-
-/* ============================================
-   DRAWER (Rail Submenu Panel)
-   ============================================ */
-
-.layout-drawer {
-	background-color: var(--layout-drawer-bg);
-	color: var(--layout-text);
-	border-right: 1px solid var(--layout-border);
-	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-	transition: background-color 200ms, border-color 200ms, color 200ms;
-}
-
-.layout-drawer-header {
-	border-bottom: 1px solid var(--layout-border-soft);
-	transition: border-color 200ms;
-}
-
-.layout-drawer-title {
-	color: var(--layout-text);
-}
-
-.layout-drawer-item {
-	background-color: var(--layout-nav-item);
-	color: var(--layout-text-muted);
-	font-weight: 500;
-	transition: background-color 200ms, color 200ms;
-}
-
-.layout-drawer-item:hover {
-	background-color: var(--layout-nav-item-hover);
-	color: var(--layout-text);
-}
-
-.layout-drawer-item-active {
-	background-color: var(--layout-nav-item-active);
-	color: var(--layout-text-active);
-	font-weight: 600;
-}
-
-/* ============================================
-   HEADER
-   ============================================ */
-
-.layout-header {
-	background-color: var(--layout-header-bg);
-	border-bottom: 1px solid var(--layout-border);
-	transition: background-color 200ms, border-color 200ms;
-}
-
-.layout-header-title {
-	color: var(--layout-text);
-}
-
-.layout-header-button {
-	color: var(--layout-text-muted);
-	transition: color 200ms, background-color 200ms;
-}
-
-.layout-header-button:hover {
-	color: var(--layout-text);
-	background-color: var(--layout-nav-item-hover);
-}
-
-.layout-header-divider {
-	background-color: var(--layout-divider);
-	transition: background-color 200ms;
-}
-
-/* ============================================
-   FOOTER
-   ============================================ */
-
-.layout-footer {
-	background-color: var(--layout-footer-bg);
-	border-top: 1px solid var(--layout-border);
-	color: var(--layout-text-muted);
-	transition: background-color 200ms, border-color 200ms, color 200ms;
-}
-
-/* ============================================
-   USER PROFILE
-   ============================================ */
-
-.layout-profile {
-	background-color: var(--layout-profile-bg);
-	border: 1px solid var(--layout-profile-border);
-	transition: background-color 200ms, border-color 200ms;
-}
-
-.layout-profile-avatar {
-	background-color: var(--layout-profile-avatar-bg);
-	transition: background-color 200ms;
-}
-
-.layout-profile-name {
-	color: var(--layout-text);
-	font-weight: 600;
-}
-
-.layout-profile-email {
-	color: var(--layout-text-muted);
-	opacity: 0.6;
-}
-
-.layout-profile-button {
-	color: var(--layout-text-muted);
-	transition: color 200ms;
-}
-
-.layout-profile-button:hover {
-	color: var(--layout-text);
-}
-
-/* ============================================
-   OVERLAY (Mobile)
-   ============================================ */
-
-.layout-overlay {
-	background-color: var(--layout-overlay);
-	backdrop-filter: blur(4px);
-}
-
-/* ============================================
-   SCROLLBAR
-   ============================================ */
-
-.layout-scrollbar::-webkit-scrollbar {
-	width: 4px;
-}
-
-.layout-scrollbar::-webkit-scrollbar-track {
-	background: transparent;
-}
-
-.layout-scrollbar::-webkit-scrollbar-thumb {
-	background: var(--layout-scrollbar-thumb);
-	border-radius: 10px;
-	transition: background-color 200ms;
-}
-
-.layout-scrollbar::-webkit-scrollbar-thumb:hover {
-	background: var(--layout-scrollbar-hover);
-}
-
-/* ============================================
-   CONTENT AREA
-   ============================================ */
 
 .layout-main {
-	/* Main content area */
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background-color: var(--color-bg-base);
+}
+
+.layout-content {
 	flex: 1;
 	display: flex;
 	flex-direction: column;
 }
 
-.layout-content {
-	flex: 1;
-	/* Personalizable según necesidad */
-}
-
-/* ============================================
-   UTILITIES
-   ============================================ */
-
-.layout-transition {
-	transition: all 200ms ease-in-out;
-}
-
-.layout-card {
+/* Sidebar Styles */
+.layout-sidebar {
 	background-color: var(--layout-sidebar-bg);
-	border: 1px solid var(--layout-border);
-	transition: background-color 200ms, border-color 200ms;
-}
-
-/* ============================================
-   ESTADOS Y VARIANTES
-   ============================================ */
-
-/* Hover states */
-.layout-hover {
+	color: var(--layout-text);
+	border-right: 1px solid var(--layout-border);
 	transition: all 200ms ease-in-out;
 }
 
-.layout-hover:hover {
-	background-color: var(--layout-nav-item-hover);
+.layout-sidebar-header {
+	border-bottom: 1px solid var(--color-divider);
+	height: 64px;
+	display: flex;
+	align-items: center;
+	padding: 0 24px;
 }
 
-/* Active states */
-.layout-active {
-	background-color: var(--layout-nav-item-active);
-	color: var(--layout-text-active);
+.layout-sidebar-footer {
+	padding: 12px;
 }
 
-/* Disabled states */
-.layout-disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-	pointer-events: none;
+/* Nav Items */
+.layout-nav-item {
+	display: flex;
+	align-items: center;
+	padding: 10px 16px;
+	border-radius: 12px;
+	color: var(--color-text-subtle);
+	font-weight: 500;
+	transition: all 200ms;
 }
 
-/* ============================================
-   RESPONSIVE HELPERS
-   ============================================ */
-
-@media (max-width: 1024px) {
-	.layout-sidebar {
-		position: fixed;
-		z-index: 50;
-	}
+.layout-nav-item:hover {
+	background-color: var(--color-bg-hover);
+	color: var(--color-text);
 }
 
-/* ============================================
-   THEME VARIANTS (Ejemplos)
-   ============================================ */
-
-/* Blue Theme Example */
-.theme-blue {
-	--layout-nav-item-active: #dbeafe;
-	--layout-indicator: #3b82f6;
-	--layout-icon-active: #3b82f6;
+.layout-nav-item-active {
+	background-color: var(--color-primary-50);
+	color: var(--color-primary-600);
+	font-weight: 600;
 }
 
-.dark.theme-blue {
-	--layout-nav-item-active: #1e3a8a;
-	--layout-indicator: #60a5fa;
-	--layout-icon-active: #60a5fa;
+.dark .layout-nav-item-active {
+  background-color: var(--color-primary-900);
+  color: var(--color-primary-400);
 }
 
-/* Green Theme Example */
-.theme-green {
-	--layout-nav-item-active: #d1fae5;
-	--layout-indicator: #10b981;
-	--layout-icon-active: #10b981;
+/* Icons Inherit Colors */
+.layout-nav-icon {
+	color: inherit;
+	font-size: 20px;
 }
 
-.dark.theme-green {
-	--layout-nav-item-active: #064e3b;
-	--layout-indicator: #34d399;
-	--layout-icon-active: #34d399;
+/* Sections */
+.layout-nav-section {
+	font-size: 10px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--color-text-muted);
+	padding: 24px 16px 8px;
 }
 
-/* Purple Theme Example */
-.theme-purple {
-	--layout-nav-item-active: #e9d5ff;
-	--layout-indicator: #a855f7;
-	--layout-icon-active: #a855f7;
+/* Header */
+.layout-header {
+	background-color: var(--layout-header-bg);
+	border-bottom: 1px solid var(--layout-border);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
 }
 
-.dark.theme-purple {
-	--layout-nav-item-active: #581c87;
-	--layout-indicator: #c084fc;
-	--layout-icon-active: #c084fc;
+.layout-header-button {
+	color: var(--color-text-subtle);
+	transition: all 200ms;
 }
 
-/* ============================================
-   ANIMATIONS
-   ============================================ */
-
-/* ============================================
-   SIDEBAR THEMES
-   ============================================ */
-
-.sidebar-theme-neutral-800 {
-	--layout-sidebar-bg: var(--color-neutral-800);
-	--layout-rail-bg: var(--color-neutral-900);
-	--layout-drawer-bg: var(--color-neutral-800);
-	--layout-border: rgba(255, 255, 255, 0.08);
-	--layout-border-soft: rgba(255, 255, 255, 0.05);
-	--layout-text: #ffffff; /* Blanco puro para lectura clara */
-	--layout-text-muted: rgba(255, 255, 255, 0.7); /* Más blanco */
-	--layout-icon: rgba(255, 255, 255, 0.7);
-	--layout-profile-bg: rgba(0, 0, 0, 0.2);
-	--layout-profile-border: rgba(255, 255, 255, 0.1);
-	--layout-nav-item-hover: rgba(255, 255, 255, 0.1);
-	--layout-nav-item-active: var(--color-primary-500);
-	--layout-text-active: #ffffff;
-	--layout-icon-active: #ffffff;
-	--layout-divider: rgba(255, 255, 255, 0.1);
+.layout-header-button:hover {
+	background-color: var(--color-bg-hover);
+	color: var(--color-text);
 }
 
-.sidebar-theme-primary {
-	--layout-sidebar-bg: var(--color-primary-600);
-	--layout-rail-bg: var(--color-primary-700);
-	--layout-drawer-bg: var(--color-primary-600);
-	--layout-border: rgba(255, 255, 255, 0.15);
-	--layout-border-soft: rgba(255, 255, 255, 0.08);
-	--layout-text: #ffffff;
-	--layout-text-muted: rgba(255, 255, 255, 0.8);
-	--layout-icon: rgba(255, 255, 255, 0.8);
-	--layout-profile-bg: rgba(0, 0, 0, 0.15);
-	--layout-profile-border: rgba(255, 255, 255, 0.15);
-	--layout-nav-item-hover: rgba(255, 255, 255, 0.15);
-	--layout-nav-item-active: #ffffff;
-	--layout-text-active: var(--color-primary-700);
-	--layout-icon-active: var(--color-primary-700);
-	--layout-divider: rgba(255, 255, 255, 0.2);
+/* Rail & Drawer Styles */
+.layout-rail {
+	background-color: var(--layout-rail-bg);
+	color: var(--layout-text);
+	border-right: 1px solid var(--layout-border);
 }
 
-.sidebar-theme-accent-600 {
-	--layout-sidebar-bg: var(--color-accent-600);
-	--layout-rail-bg: var(--color-accent-700);
-	--layout-drawer-bg: var(--color-accent-600);
-	--layout-border: rgba(255, 255, 255, 0.15);
-	--layout-border-soft: rgba(255, 255, 255, 0.08);
-	--layout-text: #ffffff;
-	--layout-text-muted: rgba(255, 255, 255, 0.8);
-	--layout-icon: rgba(255, 255, 255, 0.8);
-	--layout-profile-bg: rgba(0, 0, 0, 0.15);
-	--layout-profile-border: rgba(255, 255, 255, 0.15);
-	--layout-nav-item-hover: rgba(255, 255, 255, 0.15);
-	--layout-nav-item-active: #ffffff;
-	--layout-text-active: var(--color-accent-700);
-	--layout-icon-active: var(--color-accent-700);
-	--layout-divider: rgba(255, 255, 255, 0.2);
+.layout-drawer {
+	background-color: var(--layout-drawer-bg);
+	color: var(--layout-text);
+	border-right: 1px solid var(--layout-border);
+	box-shadow: 20px 0 25px -5px rgba(0, 0, 0, 0.05);
 }
 
+/* Animations */
 @keyframes layout-slide-in {
-	from {
-		opacity: 0;
-		transform: translateX(-10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
+	from { opacity: 0; transform: translateX(-10px); }
+	to { opacity: 1; transform: translateX(0); }
 }
 
 .layout-animate-in {
 	animation: layout-slide-in 0.2s ease-out;
 }
 
-@keyframes layout-fade-in {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
 /* ============================================
-   CONTENT PAGE
+   CONTENT PAGE STYLES
    ============================================ */
 
 .content-page {
-  --at-apply: flex-1 flex flex-col w-full;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
 }
 
 .content-page-header {
-  --at-apply: w-full dark:bg-neutral-900;
+	padding: 2rem 0;
+	background-color: var(--color-bg-surface);
+	border-bottom: 1px solid var(--color-border-subtle);
+	margin-bottom: 2rem;
 }
 
-.content-main {
-  --at-apply: w-full flex-1;
-}
-
-.content-page-title {
-  --at-apply: txt-h1 text-neutral-700 dark:text-neutral-50;
+.content-page-header .container {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
 }
 
 .content-page-subtitle {
-  --at-apply: txt-label;
+	color: var(--color-text-subtle);
+	font-size: 0.875rem;
+	margin-top: 0.25rem;
 }
 
 .content-page-actions {
-  --at-apply: flex items-center gap-2;
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+/* Scrollbars - Clean Minimal */
+.layout-scrollbar::-webkit-scrollbar { width: 4px; }
+.layout-scrollbar::-webkit-scrollbar-thumb { background: var(--color-neutral-300); border-radius: 100px; }
+.dark .layout-scrollbar::-webkit-scrollbar-thumb { background: var(--color-neutral-700); }
+
+.layout-footer {
+	padding: 1.5rem;
+	border-top: 1px solid var(--color-divider);
+	color: var(--color-text-muted);
+	background-color: var(--color-bg-surface);
+}
+
+/* --- Theme Overwrites (Sidebar Specific) --- */
+
+.sidebar-theme-neutral-800 {
+	--layout-sidebar-bg: var(--color-neutral-800);
+	--layout-text: #ffffff;
+	--layout-border: rgba(255, 255, 255, 0.08);
+	--color-bg-hover: rgba(255, 255, 255, 0.08);
+	--color-text-subtle: rgba(255, 255, 255, 0.6);
+}
+
+.sidebar-theme-primary {
+	--layout-sidebar-bg: var(--color-primary-600);
+	--layout-text: #ffffff;
+	--layout-border: rgba(255, 255, 255, 0.15);
+	--color-bg-hover: rgba(255, 255, 255, 0.1);
+	--color-text-subtle: rgba(255, 255, 255, 0.8);
+}
+
+.sidebar-theme-accent-600 {
+	--layout-sidebar-bg: var(--color-accent-600);
+	--layout-text: #ffffff;
+	--layout-border: rgba(255, 255, 255, 0.15);
+	--color-bg-hover: rgba(255, 255, 255, 0.1);
+	--color-text-subtle: rgba(255, 255, 255, 0.8);
 }

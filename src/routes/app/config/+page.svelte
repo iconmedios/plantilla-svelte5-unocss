@@ -299,15 +299,15 @@
 						<div class="space-y-6">
 							<div>
 								<span class="fs-label font-bold text-neutral-400">Divider Simple</span>
-								<div class="divider"></div>
+								<div class="hr-divider"></div>
 							</div>
 							
 							<div>
 								<span class="fs-label font-bold text-neutral-400">Divider con Texto</span>
 								<div class="flex items-center gap-4 my-4">
-									<div class="divider my-0"></div>
+									<div class="hr-divider my-0"></div>
 									<span class="fs-label font-black uppercase tracking-widest text-neutral-300 shrink-0">O continuar con</span>
-									<div class="divider my-0"></div>
+									<div class="hr-divider my-0"></div>
 								</div>
 							</div>
 
@@ -329,63 +329,169 @@
 
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 				<div class="space-y-4">
-					<p class="fs-label">Campos de Texto</p>
+					<p class="fs-label font-bold text-neutral-400">Campos de Texto</p>
 					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Texto</span>
-						<input type="text" placeholder="Escribe algo aquí..." />
+						<label class="f-label">
+							Texto
+							<input type="text" placeholder="Escribe algo aquí..." class="mt-1" />
+						</label>
 					</div>
 					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Email</span>
-						<input type="email" placeholder="correo@ejemplo.com" />
+						<label class="f-label">
+							Email
+							<input type="email" placeholder="correo@ejemplo.com" class="mt-1" />
+						</label>
 					</div>
 					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Password</span>
-						<input type="password" value="password123" />
-					</div>
-				</div>
-
-				<div class="space-y-4">
-					<p class="fs-label">Especializados</p>
-					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Número</span>
-						<input type="number" placeholder="123456" />
-					</div>
-					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Teléfono</span>
-						<input type="tel" placeholder="+52 123 456 7890" />
-					</div>
-					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Select</span>
-						<select>
-							<option value="">Selecciona una opción</option>
-							<option value="1">Opción 1</option>
-							<option value="2">Opción 2</option>
-							<option value="3">Opción 3</option>
-						</select>
+						<label class="f-label">
+							Password
+							<input type="password" value="password123" class="mt-1" />
+						</label>
 					</div>
 				</div>
 
 				<div class="space-y-4">
-					<p class="fs-label">Otros y Controles Avanzados</p>
+					<p class="fs-label font-bold text-neutral-400">Especializados</p>
+					<div class="space-y-1">
+						<label class="f-label">
+							Número
+							<input type="number" placeholder="123456" class="mt-1" />
+						</label>
+					</div>
+					<div class="space-y-1">
+						<label class="f-label">
+							Teléfono
+							<input type="tel" placeholder="+52 123 456 7890" class="mt-1" />
+						</label>
+					</div>
+					<div class="space-y-1">
+						<label class="f-label">
+							Select
+							<select class="mt-1">
+								<option value="">Selecciona una opción</option>
+								<option value="1">Opción 1</option>
+								<option value="2">Opción 2</option>
+								<option value="3">Opción 3</option>
+							</select>
+						</label>
+					</div>
+				</div>
+
+				<div class="space-y-4">
+					<p class="fs-label font-bold text-neutral-400">Otros y Controles Avanzados</p>
 					<div class="space-y-2">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Slider (Range)</span>
-						<div class="px-1">
-							<input type="range" min="0" max="100" value="75" />
-							<div class="flex justify-between text-[10px] font-bold text-neutral-400 uppercase">
-								<span>Volumen</span>
-								<span>75%</span>
+						<label class="f-label">
+							Slider (Range)
+							<div class="px-1 mt-1">
+								<input type="range" min="0" max="100" value="75" />
+								<div class="flex justify-between text-[10px] font-bold text-neutral-400 uppercase">
+									<span>Volumen</span>
+									<span>75%</span>
+								</div>
 							</div>
-						</div>
+						</label>
 					</div>
 					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Deshabilitado</span>
-						<input type="text" placeholder="No puedes escribir aquí" disabled />
+						<label class="f-label">
+							Deshabilitado
+							<input type="text" placeholder="No puedes escribir aquí" disabled class="mt-1" />
+						</label>
 					</div>
 					<div class="space-y-1">
-						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Textarea</span>
-						<textarea placeholder="Mensaje largo o comentarios..." rows="4"></textarea>
+						<label class="f-label">
+							Textarea
+							<textarea placeholder="Mensaje largo o comentarios..." rows="4" class="mt-1"></textarea>
+						</label>
 					</div>
 				</div>
+			</div>
+		</div>
+
+		<!-- Tablas y Datos -->
+		<div class="panel space-y-8">
+			<div class="section-header">
+				<p class="fs-section">Sistema: Tablas y Datos</p>
+				<p class="fs-label">Estilos base para visualización de información estructurada.</p>
+			</div>
+			
+			<div class="overflow-x-auto">
+				<table class="w-full">
+					<thead>
+						<tr>
+							<th class="text-left">Usuario</th>
+							<th class="text-left">Correo Electrónico</th>
+							<th class="text-center">Rol</th>
+							<th class="text-center">Estado</th>
+							<th class="text-right">Acciones</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="font-medium text-text">Jean Reynoso</td>
+							<td class="text-text-subtle">jean@cactus.com</td>
+							<td class="text-center"><span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Administrador</span></td>
+							<td class="text-center">
+								<span class="btn btn-xs btn-soft-success btn-pill">Activo</span>
+							</td>
+							<td class="text-right flex">
+								<button class="btn btn-xs btn-ghost btn-circle" title="Editar">
+									<Icon icon="lucide:edit-2" class="text-sm" />
+								</button>
+								<button class="btn btn-xs btn-ghost btn-circle text-error-500" title="Eliminar">
+									<Icon icon="lucide:trash-2" class="text-sm" />
+								</button>
+							</td>
+						</tr>
+						<tr>
+							<td class="font-medium">Ana García</td>
+							<td class="text-text-subtle">ana.g@cactus.com</td>
+							<td class="text-center"><span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Editor</span></td>
+							<td class="text-center">
+								<span class="btn btn-xs btn-soft-warning btn-pill">Revisión</span>
+							</td>
+							<td class="text-right flex">
+								<button class="btn btn-xs btn-ghost btn-circle" title="Editar">
+									<Icon icon="lucide:edit-2" class="text-sm" />
+								</button>
+								<button class="btn btn-xs btn-ghost btn-circle text-error-500" title="Eliminar">
+									<Icon icon="lucide:trash-2" class="text-sm" />
+								</button>
+							</td>
+						</tr>
+						<tr>
+							<td class="font-medium text-text">Carlos Pérez</td>
+							<td class="text-text-subtle">c.perez@cactus.com</td>
+							<td class="text-center"><span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Visor</span></td>
+							<td class="text-center">
+								<span class="btn btn-xs btn-soft-error btn-pill">Inactivo</span>
+							</td>
+							<td class="text-right flex">
+								<button class="btn btn-xs btn-ghost btn-circle" title="Editar">
+									<Icon icon="lucide:edit-2" class="text-sm" />
+								</button>
+								<button class="btn btn-xs btn-ghost btn-circle text-error-500" title="Eliminar">
+									<Icon icon="lucide:trash-2" class="text-sm" />
+								</button>
+							</td>
+						</tr>
+						<tr>
+							<td class="font-medium text-text">Lucía Torres</td>
+							<td class="text-text-subtle">l.torres@cactus.com</td>
+							<td class="text-center"><span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Editor</span></td>
+							<td class="text-center">
+								<span class="btn btn-xs btn-soft-success btn-pill">Activo</span>
+							</td>
+							<td class="text-right flex ">
+								<button class="btn btn-xs btn-ghost btn-circle" title="Editar">
+									<Icon icon="lucide:edit-2" class="text-sm" />
+								</button>
+								<button class="btn btn-xs btn-ghost btn-circle text-error-500" title="Eliminar">
+									<Icon icon="lucide:trash-2" class="text-sm" />
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
 		</div>
 	</div>

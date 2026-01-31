@@ -36,11 +36,12 @@
 </script>
 
 
+<div class="content-page">
 	<!-- Cabecera de Página -->
 	<section class="content-page-header">
 		<div class="container">
-			<div class="grid gap-2">
-				<h1 class="text-4xl font-500">{title}</h1>
+			<div class="grid gap-1">
+				<h1 class="text-4xl font-800 tracking-tight">{title}</h1>
 				{#if subtitle}
 					<p class="content-page-subtitle">{subtitle}</p>
 				{/if}
@@ -55,9 +56,9 @@
 	</section>
 
 	<!-- Contenido principal -->
-
-		<div class="container">
-			{#if children}
-				{@render children()}
-			{/if}
-		</div>
+	<div class="container py-8">
+		{#if children}
+			{@render children()}
+		{/if}
+	</div>
+</div>

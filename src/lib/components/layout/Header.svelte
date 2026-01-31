@@ -56,7 +56,7 @@
 			<Icon icon={theme?.isDark ? 'lucide:sun' : 'lucide:moon'} class="text-lg" />
 		</button>
 
-		<div class="divider w-px h-6 mx-1 my-0"></div>
+		<div class="w-px h-6 bg-border mx-1 my-0"></div>
 
 		{#if actions}
 			{@render actions()}
@@ -75,7 +75,7 @@
 					class="text-lg" 
 				/>
 			</button>
-			<div class="divider w-px h-6 mx-1 my-0 hidden lg:block"></div>
+			<div class="w-px h-6 bg-border mx-1 my-0 hidden lg:block"></div>
 		{/if}
 
 		<!-- User Menu -->
