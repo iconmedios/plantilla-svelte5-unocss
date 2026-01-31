@@ -64,6 +64,19 @@
 		if (type === 'accent') accent = shuffle(accent);
 		if (type === 'neutral') neutral = shuffle(neutral);
 	}
+
+	import { uiConfig, type SidebarTheme } from '$lib/config/ui.svelte';
+
+	const themes: { id: SidebarTheme; label: string; class: string }[] = [
+		{ id: 'default', label: 'Claro', class: 'bg-white border border-neutral-200 text-neutral-800' },
+		{ id: 'neutral-800', label: 'Dark', class: 'bg-neutral-800 text-white' },
+		{ id: 'primary', label: 'Primary', class: 'bg-primary-600 text-white' },
+		{ id: 'accent-600', label: 'Accent', class: 'bg-accent-600 text-white' }
+	];
+
+	function setTheme(theme: SidebarTheme) {
+		uiConfig.setSidebarTheme(theme);
+	}
 </script>
 
 <!-- Snippet para generar el grid masonry -->
@@ -101,6 +114,33 @@
 	subtitle="Personaliza la visualización y componentes base de la plataforma."
 >
 	<div class="space-y-8">
+		<!-- Selección de Tema Sidebar -->
+		<div class="panel">
+			<div class="section-header mb-6">
+				<p class="fs-section text-lg">Tema de la Barra Lateral</p>
+				<p class="fs-label">Selecciona el ambiente de color para la navegación principal.</p>
+			</div>
+			
+			<div class="flex flex-wrap gap-6 items-center">
+				{#each themes as theme}
+					<div class="flex flex-col items-center gap-2">
+						<button 
+							onclick={() => setTheme(theme.id)}
+							class="btn btn-circle w-14 h-14 {theme.class} shadow-lg transition-all hover:scale-110 active:scale-95"
+							class:ring-4={uiConfig.sidebarTheme === theme.id}
+							class:ring-primary-500={uiConfig.sidebarTheme === theme.id}
+							title={theme.label}
+						>
+							{#if uiConfig.sidebarTheme === theme.id}
+								<Icon icon="lucide:check" class="text-xl" />
+							{/if}
+						</button>
+						<span class="fs-label font-bold uppercase text-[10px]">{theme.label}</span>
+					</div>
+				{/each}
+			</div>
+		</div>
+
 		<!-- Colores -->
 		<div class="panel space-y-12">
 			<div class="section-header">
@@ -191,12 +231,18 @@
 						<p class="fs-label mb-6">Paleta de Estados (Solid & Soft)</p>
 						
 						<div class="space-y-6">
-							{#each ['accent', 'success', 'error', 'warning', 'info'] as color}
+							{#each [
+								{ id: 'accent', class: 'btn-solid-accent', soft: 'btn-soft-accent', outline: 'btn-outline-accent' },
+								{ id: 'success', class: 'btn-solid-success', soft: 'btn-soft-success', outline: 'btn-outline-success' },
+								{ id: 'error', class: 'btn-solid-error', soft: 'btn-soft-error', outline: 'btn-outline-error' },
+								{ id: 'warning', class: 'btn-solid-warning', soft: 'btn-soft-warning', outline: 'btn-outline-warning' },
+								{ id: 'info', class: 'btn-solid-info', soft: 'btn-soft-info', outline: 'btn-outline-info' }
+							] as color}
 								<div class="flex flex-wrap gap-4 items-center">
-									<span class="w-16 fs-label font-bold text-neutral-400 uppercase">{color}</span>
-									<button class="btn btn-sm btn-solid-{color} btn-pill">Solid</button>
-									<button class="btn btn-sm btn-soft-{color} btn-pill">Soft</button>
-									<button class="btn btn-sm btn-outline-{color} btn-pill">Outline</button>
+									<span class="w-16 fs-label font-bold text-neutral-400 uppercase">{color.id}</span>
+									<button class="btn btn-sm {color.class} btn-pill">Solid</button>
+									<button class="btn btn-sm {color.soft} btn-pill">Soft</button>
+									<button class="btn btn-sm {color.outline} btn-pill">Outline</button>
 								</div>
 							{/each}
 						</div>
@@ -320,7 +366,17 @@
 				</div>
 
 				<div class="space-y-4">
-					<p class="fs-label">Otros y Estados</p>
+					<p class="fs-label">Otros y Controles Avanzados</p>
+					<div class="space-y-2">
+						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Slider (Range)</span>
+						<div class="px-1">
+							<input type="range" min="0" max="100" value="75" />
+							<div class="flex justify-between text-[10px] font-bold text-neutral-400 uppercase">
+								<span>Volumen</span>
+								<span>75%</span>
+							</div>
+						</div>
+					</div>
 					<div class="space-y-1">
 						<span class="fs-label uppercase font-bold text-neutral-400 px-1">Deshabilitado</span>
 						<input type="text" placeholder="No puedes escribir aquí" disabled />

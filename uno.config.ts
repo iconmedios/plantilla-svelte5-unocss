@@ -130,13 +130,41 @@ export default defineConfig({
       // Bloques y Separadores
       "divider": "h-px w-full bg-neutral-200 dark:bg-neutral-800 my-6",
       "section-header": "flex flex-col gap-1 mb-6",
+      // Status Buttons - Solid
+      "btn-solid-accent": "bg-accent-500 text-white hover:bg-accent-600 border-transparent",
+      "btn-solid-success": "bg-success-500 text-white hover:bg-success-600 border-transparent",
+      "btn-solid-error": "bg-error-500 text-white hover:bg-error-600 border-transparent",
+      "btn-solid-warning": "bg-warning-500 text-white hover:bg-warning-600 border-transparent",
+      "btn-solid-info": "bg-info-500 text-white hover:bg-info-600 border-transparent",
+
+      // Status Buttons - Soft
+      "btn-soft-accent": "bg-accent-500/10 text-accent-600 hover:bg-accent-500/20 border-transparent",
+      "btn-soft-success": "bg-success-500/10 text-success-600 hover:bg-success-500/20 border-transparent",
+      "btn-soft-error": "bg-error-500/10 text-error-600 hover:bg-error-500/20 border-transparent",
+      "btn-soft-warning": "bg-warning-500/10 text-warning-600 hover:bg-warning-500/20 border-transparent",
+      "btn-soft-info": "bg-info-500/10 text-info-600 hover:bg-info-500/20 border-transparent",
+
+      // Status Buttons - Outline
+      "btn-outline-accent": "bg-transparent border border-accent-500 text-accent-500 hover:bg-accent-50",
+      "btn-outline-success": "bg-transparent border border-success-500 text-success-500 hover:bg-success-50",
+      "btn-outline-error": "bg-transparent border border-error-500 text-error-500 hover:bg-error-50",
+      "btn-outline-warning": "bg-transparent border border-warning-500 text-warning-500 hover:bg-warning-50",
+      "btn-outline-info": "bg-transparent border border-info-500 text-info-500 hover:bg-info-50",
     },
-    // Dinámicos para otros colores (Ej: btn-solid-accent, btn-solid-error)
-    [/^btn-solid-(.*)$/, ([, c]) => `bg-${c}-500 text-white hover:bg-${c}-600 border border-transparent`],
-    [/^btn-outline-(.*)$/, ([, c]) => `bg-transparent border border-${c}-500 text-${c}-500 hover:bg-${c}-50`],
-    [/^btn-soft-(.*)$/, ([, c]) => `bg-${c}-500/10 text-${c}-600 hover:bg-${c}-500/20 border border-transparent`],
   ],
    transformers: [
     transformerDirectives({ applyVariable: ["--at-apply", "@apply"] }),
   ],
+  safelist: [
+    ...['accent', 'success', 'error', 'warning', 'info', 'primary'].flatMap(c => [
+      `btn-solid-${c}`,
+      `btn-soft-${c}`,
+      `btn-outline-${c}`,
+      `bg-${c}-500`,
+      `text-${c}-500`,
+      `border-${c}-500`,
+      `hover:bg-${c}-600`,
+      `hover:bg-${c}-50`
+    ])
+  ]
 });

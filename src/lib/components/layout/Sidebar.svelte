@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Icon from '@iconify/svelte';
+	import { uiConfig } from '$lib/config/ui.svelte';
 
 	interface MenuItem {
 		type?: 'link' | 'section' | 'divider';
@@ -32,6 +33,10 @@
 		class: className = ''
 	}: Props = $props();
 
+	// Obtener el tema del config global
+	const themeClass = $derived(uiConfig.sidebarTheme === 'default' ? '' : `sidebar-theme-${uiConfig.sidebarTheme}`);
+
+
 	// Estado para submenús abiertos
 	let openSubMenus = $state<Record<string, boolean>>({});
 
@@ -57,7 +62,7 @@
 	{#if item.type === 'divider'}
 		<div class="divider my-2"></div>
 	{:else if item.type === 'section'}
-		<p class="txt-section px-4 mt-4 mb-2 first:mt-2">
+		<p class="layout-nav-section px-4 mt-6 mb-2 first:mt-2 text-[10px] uppercase font-bold tracking-widest">
 			{item.label}
 		</p>
 	{:else if item.items}
@@ -114,7 +119,7 @@
 
 <!-- Sidebar Container -->
 <aside 
-	class="layout-sidebar fixed inset-y-0 left-0 z-50 w-64 h-screen transform transition-transform duration-300 lg:sticky lg:top-0 lg:translate-x-0 flex flex-col {isOpen ? 'translate-x-0' : '-translate-x-full'} {className}"
+	class="layout-sidebar fixed inset-y-0 left-0 z-50 w-64 h-screen transform transition-transform duration-300 lg:sticky lg:top-0 lg:translate-x-0 flex flex-col {isOpen ? 'translate-x-0' : '-translate-x-full'} {className} {themeClass}"
 >
 	<!-- Logo (Fixed) -->
 	<div class="layout-sidebar-header h-16 flex items-center px-6 shrink-0">
@@ -122,10 +127,10 @@
 			{@render logo()}
 		{:else}
 			<div class="layout-sidebar-logo flex items-center gap-2">
-				<div class="w-8 h-8 bg-neutral-900 dark:bg-neutral-50 rounded-lg flex items-center justify-center">
-					<Icon icon="lucide:layout-dashboard" class="text-lg text-neutral-50 dark:text-neutral-900" />
+				<div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
+					<Icon icon="lucide:layout-dashboard" class="text-lg text-inherit" />
 				</div>
-				<span class="txt-h5">Dashboard</span>
+				<span class="txt-h5 text-inherit font-600">Dashboard</span>
 			</div>
 		{/if}
 	</div>
@@ -140,7 +145,7 @@
 	<!-- Bottom Items (Fixed) -->
 	{#if bottomItems.length > 0}
 		<div class="shrink-0">
-			<nav class="p-3 border-t layout-border-soft space-y-0.5">
+			<nav class="p-3 border-t border-white/5 space-y-0.5">
 				{#each bottomItems as item}
 					{@render NavItem(item)}
 				{/each}
@@ -158,8 +163,8 @@
 					<img src="https://api.dicebear.com/7.x/avataaars/svg?seed=User" alt="avatar" />
 				</div>
 				<div class="flex-1 min-w-0">
-					<p class="text-sm font-500 truncate">Usuario</p>
-					<p class="txt-label truncate">usuario@email.com</p>
+					<p class="text-sm font-600 truncate">Usuario</p>
+					<p class="text-[11px] opacity-60 truncate">usuario@email.com</p>
 				</div>
 				<button class="btn btn-circle w-8 h-8" aria-label="Opciones">
 					<Icon icon="lucide:more-vertical" class="text-lg" />

@@ -110,8 +110,9 @@
 
 .layout-sidebar {
 	background-color: var(--layout-sidebar-bg);
+	color: var(--layout-text);
 	border-right: 1px solid var(--layout-border);
-	transition: background-color 200ms, border-color 200ms;
+	transition: background-color 200ms, border-color 200ms, color 200ms;
 }
 
 .layout-sidebar-header {
@@ -128,7 +129,6 @@
 }
 
 .layout-sidebar-footer {
-	border-top: 1px solid var(--layout-border-soft);
 	background-color: var(--layout-sidebar-bg);
 	transition: border-color 200ms, background-color 200ms;
 }
@@ -140,6 +140,7 @@
 .layout-nav-item {
 	background-color: var(--layout-nav-item);
 	color: var(--layout-text-muted);
+	font-weight: 500;
 	transition: background-color 200ms, color 200ms;
 }
 
@@ -173,8 +174,10 @@
 
 /* Section Titles */
 .layout-nav-section {
-	color: var(--layout-text-muted);
-	opacity: 0.6;
+	color: var(--layout-text);
+	opacity: 0.5;
+	font-weight: 700;
+	letter-spacing: 0.05em;
 }
 
 /* Dividers */
@@ -189,8 +192,9 @@
 
 .layout-rail {
 	background-color: var(--layout-rail-bg);
+	color: var(--layout-text);
 	border-right: 1px solid var(--layout-border);
-	transition: background-color 200ms, border-color 200ms;
+	transition: background-color 200ms, border-color 200ms, color 200ms;
 }
 
 .layout-rail-header {
@@ -236,9 +240,10 @@
 
 .layout-drawer {
 	background-color: var(--layout-drawer-bg);
+	color: var(--layout-text);
 	border-right: 1px solid var(--layout-border);
 	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-	transition: background-color 200ms, border-color 200ms;
+	transition: background-color 200ms, border-color 200ms, color 200ms;
 }
 
 .layout-drawer-header {
@@ -253,6 +258,7 @@
 .layout-drawer-item {
 	background-color: var(--layout-nav-item);
 	color: var(--layout-text-muted);
+	font-weight: 500;
 	transition: background-color 200ms, color 200ms;
 }
 
@@ -485,6 +491,64 @@
 /* ============================================
    ANIMATIONS
    ============================================ */
+
+/* ============================================
+   SIDEBAR THEMES
+   ============================================ */
+
+.sidebar-theme-neutral-800 {
+	--layout-sidebar-bg: var(--color-neutral-800);
+	--layout-rail-bg: var(--color-neutral-900);
+	--layout-drawer-bg: var(--color-neutral-800);
+	--layout-border: rgba(255, 255, 255, 0.08);
+	--layout-border-soft: rgba(255, 255, 255, 0.05);
+	--layout-text: #ffffff; /* Blanco puro para lectura clara */
+	--layout-text-muted: rgba(255, 255, 255, 0.7); /* Más blanco */
+	--layout-icon: rgba(255, 255, 255, 0.7);
+	--layout-profile-bg: rgba(0, 0, 0, 0.2);
+	--layout-profile-border: rgba(255, 255, 255, 0.1);
+	--layout-nav-item-hover: rgba(255, 255, 255, 0.1);
+	--layout-nav-item-active: var(--color-primary-500);
+	--layout-text-active: #ffffff;
+	--layout-icon-active: #ffffff;
+	--layout-divider: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-theme-primary {
+	--layout-sidebar-bg: var(--color-primary-600);
+	--layout-rail-bg: var(--color-primary-700);
+	--layout-drawer-bg: var(--color-primary-600);
+	--layout-border: rgba(255, 255, 255, 0.15);
+	--layout-border-soft: rgba(255, 255, 255, 0.08);
+	--layout-text: #ffffff;
+	--layout-text-muted: rgba(255, 255, 255, 0.8);
+	--layout-icon: rgba(255, 255, 255, 0.8);
+	--layout-profile-bg: rgba(0, 0, 0, 0.15);
+	--layout-profile-border: rgba(255, 255, 255, 0.15);
+	--layout-nav-item-hover: rgba(255, 255, 255, 0.15);
+	--layout-nav-item-active: #ffffff;
+	--layout-text-active: var(--color-primary-700);
+	--layout-icon-active: var(--color-primary-700);
+	--layout-divider: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-theme-accent-600 {
+	--layout-sidebar-bg: var(--color-accent-600);
+	--layout-rail-bg: var(--color-accent-700);
+	--layout-drawer-bg: var(--color-accent-600);
+	--layout-border: rgba(255, 255, 255, 0.15);
+	--layout-border-soft: rgba(255, 255, 255, 0.08);
+	--layout-text: #ffffff;
+	--layout-text-muted: rgba(255, 255, 255, 0.8);
+	--layout-icon: rgba(255, 255, 255, 0.8);
+	--layout-profile-bg: rgba(0, 0, 0, 0.15);
+	--layout-profile-border: rgba(255, 255, 255, 0.15);
+	--layout-nav-item-hover: rgba(255, 255, 255, 0.15);
+	--layout-nav-item-active: #ffffff;
+	--layout-text-active: var(--color-accent-700);
+	--layout-icon-active: var(--color-accent-700);
+	--layout-divider: rgba(255, 255, 255, 0.2);
+}
 
 @keyframes layout-slide-in {
 	from {

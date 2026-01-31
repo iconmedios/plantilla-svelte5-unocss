@@ -38,7 +38,7 @@
 		
 		<!-- Title -->
 		{#if title}
-			<h1 class="txt-section hidden sm:block">
+			<h1 class="text-sm font-600 tracking-tight hidden sm:block opacity-70">
 				{title}
 			</h1>
 		{/if}

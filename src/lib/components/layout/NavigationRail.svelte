@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Icon from '@iconify/svelte';
+	import { uiConfig } from '$lib/config/ui.svelte';
 
 	interface MenuItem {
 		type?: 'link' | 'section' | 'divider';
@@ -19,6 +20,10 @@
 	}
 
 	let { menuItems, bottomItems = [], logo, userProfile, activePath }: Props = $props();
+
+	// Obtener el tema del config global
+	const themeClass = $derived(uiConfig.sidebarTheme === 'default' ? '' : `sidebar-theme-${uiConfig.sidebarTheme}`);
+
 
 	// Estado para el panel de submenús
 	let activeDrawer = $state<MenuItem | null>(null);
@@ -94,7 +99,7 @@
 
 <div class="hidden lg:flex sticky top-0 z-40 h-screen">
 	<!-- Rail Principal -->
-	<aside class="layout-rail w-20 h-screen flex flex-col">
+	<aside class="layout-rail w-20 h-screen flex flex-col {themeClass}">
 		<!-- Header / Logo -->
 		<div class="layout-rail-header h-16 flex items-center justify-center">
 			{#if logo}
@@ -140,7 +145,7 @@
 			role="navigation"
 			onmouseenter={handleDrawerEnter}
 			onmouseleave={handleDrawerLeave}
-			class="layout-drawer fixed left-20 top-0 h-screen w-64 z-30 layout-animate-in"
+			class="layout-drawer fixed left-20 top-0 h-screen w-64 z-30 layout-animate-in {themeClass}"
 		>
 			<!-- Header del Drawer -->
 			<div class="layout-drawer-header h-16 flex items-center px-6">
